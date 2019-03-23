@@ -118,4 +118,85 @@ exclusiveGateway 排他网关 通过其conditionExpression 节点的表达式来
            |            |
            —————————————
                  |
-              是否通过审核，是否自动生成入库单
+       是否通过审核，是否自动生成入库单
+     |             |               |
+     未通过      通过，不生成    通过生成
+      |            |               |
+      |           手动生成         自动生成
+      |            |                |
+       ——————————————————————————————
+                   |
+                  结束
+
+
+然后在spring容器中注册对应的监听器
+```java
+@Component(value = "transAutoAuditListener")
+public class TransAutoAuditListener implements JavaDelegate {
+    @Autowired
+    TestService testService;
+    @Override
+    public void execute(DelegateExecution delegateExecution) {
+        testService.test(delegateExecution.getVariables());
+    }
+}
+
+@Component(value = "transAutoIntoListener")
+public class TransAutoIntoListener implements JavaDelegate {
+    @Autowired
+    TestService testService;
+    @Override
+    public void execute(DelegateExecution delegateExecution) {
+        testService.test(delegateExecution.getVariables());
+    }
+}
+
+@Component(value = "transFerStartListener")
+public class TransFerStartListener implements ExecutionListener {
+    @Autowired
+    TestService testService;
+    @Override
+    public void notify(DelegateExecution delegateExecution) {
+        Map<String, Object> variables = delegateExecution.getVariables();
+//        Map<String, VariableInstance> variableInstances = delegateExecution.getVariableInstances();
+        testService.test(variables);
+    }
+}
+
+@Component(value = "transIntoListener")
+public class TransIntoListener implements TaskListener {
+    @Autowired
+    TestService testService;
+    @Override
+    public void notify(DelegateTask delegateTask) {
+        testService.test(delegateTask.getVariables());
+        System.out.println(delegateTask.getVariableInstances());
+    }
+}
+
+@Component(value = "transNotAppoveListener")
+public class TransNotAppoveListener implements JavaDelegate {
+    @Autowired
+    TestService testService;
+
+    @Override
+    public void execute(DelegateExecution delegateExecution) {
+        testService.test(delegateExecution.getVariables());
+        Map<String, Object> variables = delegateExecution.getVariables();
+//        Map<String, VariableInstance> variableInstances = delegateExecution.getVariableInstances();
+        System.out.println(variables);
+    }
+}
+
+@Component(value = "userTaskTransListener")
+public class UserTaskTransListener implements TaskListener {
+    @Autowired
+    TestService testService;
+    @Override
+    public void notify(DelegateTask delegateTask) {
+        Map<String, VariableInstance> variableInstances = delegateTask.getVariableInstances();
+        System.out.println();
+    }
+}
+
+```
