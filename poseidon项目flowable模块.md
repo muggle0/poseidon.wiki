@@ -200,3 +200,5 @@ public class UserTaskTransListener implements TaskListener {
 }
 
 ```
+
+更多使用细节参看项目的flowable代码
