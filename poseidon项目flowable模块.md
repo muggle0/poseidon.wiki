@@ -108,4 +108,14 @@ exclusiveGateway 排他网关 通过其conditionExpression 节点的表达式来
 </definitions>
 ```
 
-
+              开始
+               |
+            是否自动审核
+          |             |
+          是            否
+          |             |    
+         手动审核      自动审核
+           |            |
+           —————————————
+                 |
+              是否通过审核，是否自动生成入库单
