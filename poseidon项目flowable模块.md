@@ -202,3 +202,4 @@ public class UserTaskTransListener implements TaskListener {
 ```
 
 更多使用细节参看项目的flowable代码
+（很多人在使用工作流时，通过工作流提供的service去手动推送流程，然后同时执行自己代码，这种方式是错误的）
