@@ -8,3 +8,17 @@
 这三类模块依赖关系及其功能是这样的：common为通用模块，用于存放DTO和工具类和一些base接口
 
 ### 项目架构技巧：基于common 和core模块 manager层的简单解耦
+
+我的项目是将功能模块和业务模块划分开的；功能模块和功能模块之间原则上应该是松耦合的，既功能模块之间是不相互依赖的，如何能做到呢？
+答案是利用好common和core模块，通常的，我们可以将一些公共类放到common中，这样所有模块要使用公共类只要引用common即可；而一些特殊的情况比如 a功能模块需要使用b功能模块的类这种情况如何解决？在core中定义好接口 b的类继承这个接口，然后注入到spring，a从spring中拿这个bean，这样a就不必依赖b,达到解耦的目的。
+
+举例：
+现假设有一个redis模块，一个rabbitMQ模块，rabbitMQ模块需要使用redis模块的类；
+
+记住，我们不直接从rabbitMQ中依赖redis(直接依赖的缺点显而易见，移植性很差)，我们在core中定义一个接口：
+
+```java
+public interface testRedis{}
+```
+在redis模块中实现这个接口并注入到spring
+```java
