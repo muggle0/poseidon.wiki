@@ -18,7 +18,20 @@
 记住，我们不直接从rabbitMQ中依赖redis(直接依赖的缺点显而易见，移植性很差)，我们在core中定义一个接口：
 
 ```java
-public interface testRedis{}
+public interface TestRedis{}
 ```
-在redis模块中实现这个接口并注入到spring
+在redis模块中实现这个接口并注入到spring：
+
 ```java
+@service
+public class testRedisImpl implements TestRedis{
+}
+```
+
+在rabbitMQ模块中拿这个类：
+```java
+public class test{
+   @Autowired
+   TestRedis testRedis;
+}
+```
