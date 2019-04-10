@@ -35,3 +35,7 @@ public class test{
    TestRedis testRedis;
 }
 ```
+
+这样就比较简单的实现了模块间解耦；
+
+再说一下manage层的使用
