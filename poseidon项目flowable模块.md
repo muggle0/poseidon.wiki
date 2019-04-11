@@ -33,8 +33,9 @@ serviceTask 自动调用任务
 
 exclusiveGateway 排他网关 通过其conditionExpression 节点的表达式来判断走哪条线
 
-在springboot中默认流程定义文件后缀 为.bpmn或者.bpmn20.xml且指定的文件夹名称为proceses 部署一个流程只需编写xml,和监听器，然后将xml放到对应位置，注册监听器即可.
+在springboot中默认流程定义文件后缀 为.bpmn或者.bpmn20.xml且指定的文件夹名称为proceses 部署一个流程只需编写xml,和监听器，然后将xml放到对应位置，注册监听器即可
 
+#### 注意
 在xml中使用形如 flowable:class="com.xxx.Listener.TransferListener"的表达式 会根据反射new 一个实例，
 
 使用形如 flowable:delegateExpression="${transNotAppoveListener}" 的表达式则会从spring容器中根据名称拿到对应的bean 
@@ -203,3 +204,5 @@ public class UserTaskTransListener implements TaskListener {
 
 更多使用细节参看项目的flowable代码
 （很多人在使用工作流时，通过工作流提供的service去手动推送流程，然后同时执行自己代码，这种方式是错误的）
+
+#### 想要使用好工作流，建议手写bpmn20.xml文件，而不是使用一些绘图工具来生成。
