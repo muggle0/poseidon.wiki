@@ -38,7 +38,7 @@ public class test{
 
 这样就比较简单的实现了模块间解耦；
 
-再说一下manage层的使用
+#### manager层的使用
 
 我的分层原则是service层只能给controller层使用，而manager层出现的目的就是供其他service层使用，就是说service不直接调用service，而是通过manager来做调用；这样做的好处是：
 
@@ -51,7 +51,9 @@ public class test{
 
 还有要注意一点，各个模块的包名要统一，这是因为springboot的自动扫描的特性——扫描同级和下级包路径下的bean，因此，包名要统一。
 
-还有maven 配置的一些小细节也需注意：
+#### maven配置需注意的细节
+
+maven 配置的一些小细节也需注意：
 parent的 relativePath要指定好位置
 ```xml
 <parent>
