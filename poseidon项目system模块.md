@@ -574,6 +574,3 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter {
 
 你可能想要用jwtToken 做token鉴权的方式；
 也好做，我这里提一下思路，鉴权都是在投票器里面，那我们在投票器之前填充好securitycontext就成，然后实现一个自己的投票器；填充securitycontext随便找个过滤器http.addFilterAfter() 然后在过滤器里面填充好就行，至于拿token的接口，在config里用.permitAll()放行就行了，比上面的改法还简单，我就不写了。
-
-####题外话
-具体的代码可以参考我的项目[poseindon](https://github.com/muggle0/poseidon/wiki)，这种security改动方式我经过生产实践的，不会有问题。另外篇幅有点长 感谢大佬的阅读。
