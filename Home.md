@@ -52,3 +52,57 @@ public class test{
 还有要注意一点，各个模块的包名要统一，这是因为springboot的自动扫描的特性——扫描同级和下级包路径下的bean，因此，包名要统一。
 
 还有maven 配置的一些小细节也需注意：
+parent的 relativePath要指定好位置
+```xml
+<parent>
+        <groupId>com.muggle.poseidon</groupId>
+        <artifactId>poseidon-parent</artifactId>
+        <version> 0.1.0.BUILD</version>
+        <relativePath>../poseidon-parent/pom.xml</relativePath>
+       
+    </parent>
+```
+
+对于自己的模块应该在父pom(parent)中 用dependencyManagement 管理好版本号：
+
+```xml
+<properties>
+        <poseidon.version>0.1.0.BUILD</poseidon.version>
+</properties>
+
+<dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>com.muggle.poseidon</groupId>
+                <artifactId>poseidon-common</artifactId>
+                <version>${poseidon.version}</version>
+            </dependency>
+  </dependencies>
+</dependencyManagement>
+```
+
+对项目中的静态资源，应该在pom中申明，否则可能会发生找不到的情况：
+```xml
+<resources>
+   <resource>
+        <directory>src/main/resources</directory>
+           <includes>
+               <include>**/*.properties</include>
+               <include>**/*.xml</include>
+               <include>**/*.html</include>
+               <include>**/*.jsp</include>
+               <include>**/*.txt</include>
+                <include>**/*.jpg</include>
+             </includes>
+    <!--<filtering>false</filtering>-->
+    </resource>
+       <resource>
+         <directory>src/main/java</directory>
+           <includes>
+              <include>**/*.properties</include>
+              <include>**/*.xml</include>
+              </includes>
+           <!--<filtering>false</filtering>-->
+        </resource>
+   </resources>
+```
