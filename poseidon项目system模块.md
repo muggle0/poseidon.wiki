@@ -274,7 +274,9 @@ public class SecurityContextHolderAwareRequestFilter extends GenericFilterBean {
 
 
 一些基本的知识点交代的差不多了，现在，我进行下一步
-####security魔改
+
+#### security魔改
+
 需求：我希望后端能做验证码校验，没通过校验的直接登录失败；
 实现方式：security给我们提供了在各个过滤器上追加过滤器的方法，我们在UsernamePasswordAuthenticationFilter追加一个过滤器
 ```java
