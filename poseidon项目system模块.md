@@ -352,7 +352,7 @@ public class MyUrlAuthenticationFailureHandler extends SimpleUrlAuthenticationFa
 
 ```
 
-####说明：
+#### 说明：
 为什么要继承SimpleUrlAuthenticationFailureHandler和SimpleUrlAuthenticationSuccessHandler 而不是实现AuthenticationFailureHandler，还是那句话，为了少写代码少踩坑，我这里是返回json字符串，你也可以弄成重定向啥的，也比较容易。
 config再改一下：
 ```java
