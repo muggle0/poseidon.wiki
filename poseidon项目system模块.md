@@ -558,3 +558,8 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter {
 对于token认证的校验方式，可以暴露一个获取的接口，或者重写`UsernamePasswordAuthenticationFilter`过滤器和扩展登陆成功处理器来获取token，然后在`LogoutFilter`之后添加一个自定义过滤器，用于校验和填充SecurityContextHolder
 
 security的处理器大部分都是重定向的，我们的项目如果是前后端分离的话，我们希望无论什么情况都返回json,那么就需要重写各个处理器了。
+
+由于篇幅问题很多技术细节我并未交代，大家可以去看代码对应或者查阅相关资料。
+
+2019/6/18 更新：
+在该 模块中增加了`AOUTH2`验证服务器的功能，采用redis作为登录信息存储介质。事实上，在资源服务器上反序列化有问题。考虑重写RedisStore或者改为JwtToken，关于`OAUTH2`的相关知识参考：[oauth2资源服务器](http://muggle.javaboy.org/2019/04/12/security-oauth2%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/)
